@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 安装依赖
+        run: sudo apt-get update && sudo apt-get install -y cmake ninja-build
+
+      - name: 配置（Release）
+        run: cmake -B build -S . -DCMAKE_BUILD_TYPE=Release -G Ninja
+
+      - name: 编译（-Wall -Wextra -Wpedantic -Werror）
+        run: cmake --build build -j"$(nproc)"
+
+      - name: 单元测试
+        run: cd build && ctest --output-on-failure

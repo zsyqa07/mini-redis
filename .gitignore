@@ -1,0 +1,25 @@
+# 构建产物
+build*/
+
+# CMake
+compile_commands.json
+
+# 编译中间件
+*.o
+*.a
+*.so
+*.d
+
+# AOF 持久化文件
+*.aof
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.cache/
+*.swp
+.DS_Store
+
+# Python 产物（scripts/diff_test.py 调试时产生）
+__pycache__/
+*.pyc
